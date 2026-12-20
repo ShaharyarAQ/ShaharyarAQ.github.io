@@ -1,0 +1,5 @@
+import { useEffect } from 'react';
+import { Link,useParams } from 'react-router-dom';
+import { Container,Button } from 'react-bootstrap';
+import { projects } from '../data/projects';
+export default function ProjectDetails(){const {id}=useParams();const p=projects.find(x=>x.id===id);useEffect(()=>{window.scrollTo(0,0)},[id]);return <Container as="main" className="detail"><Link to="/" state={{section:'projects'}}>← All projects</Link>{!p?<h1>Project not found</h1>:<><div className="eyebrow mt-5">{p.category}</div><h1>{p.title}</h1><p className="lead">{p.description}</p><div className="tags my-4">{p.technologies.map(t=><span key={t}>{t}</span>)}</div>{p.image&&<img className="img-fluid rounded mb-4" src={p.image} alt={p.title}/>}<h2>Implementation</h2><ul className="detail-list">{p.details.map(d=><li key={d}>{d}</li>)}</ul><div className="d-flex gap-3">{p.githubUrl&&<Button href={p.githubUrl}>Source code</Button>}{p.demoUrl&&<Button href={p.demoUrl}>Live demo</Button>}</div></>}</Container>}
