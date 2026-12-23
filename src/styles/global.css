@@ -48,6 +48,27 @@ body {
     line-height: 1.65
 }
 
+.hero-image {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .15);
+}
+
+@media (max-width: 991.98px) {
+    .hero-image {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-image {
+        max-width: 200px;
+    }
+}
+
 p,
 .muted,
 small {
