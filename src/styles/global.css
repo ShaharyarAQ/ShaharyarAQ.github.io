@@ -83,10 +83,10 @@ a {
 }
 
 .eyebrow {
-    font-size: .75rem;
+    font-size: .85rem;
     letter-spacing: .13em;
     text-transform: uppercase;
-    font-weight: 750
+    font-weight: 750;
 }
 
 .status-dot {
@@ -98,9 +98,25 @@ a {
     margin-right: 6px
 }
 
-.hero {
+/* .hero {
     padding: 105px 0 70px;
     background: radial-gradient(ellipse at 85% 20%, #7362e522, transparent 55%)
+} */
+
+
+.hero {
+    padding: 105px 0 70px;
+    background: radial-gradient(
+        ellipse at 85% 20%,
+        #7362e522,
+        transparent 55%
+    );
+}
+
+@media (max-width: 767.98px) {
+    .hero {
+        background: none;
+    }
 }
 
 .hero-button {
@@ -136,6 +152,36 @@ h3 {
     font-size: clamp(1.3rem, 3vw, 2rem);
     color: var(--accent);
     animation: role-in .4s ease-out
+}
+
+.show-more-btn {
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.show-more-btn:hover {
+    text-decoration: underline;
+}
+
+.experience-list {
+    padding-left: 1.2rem;
+    margin-bottom: 0;
+}
+
+.experience-list li {
+    padding-left: .3rem;
+    margin-bottom: .65rem;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.experience-list li::marker {
+    color: var(--accent);
+}
+
+.experience-list li:last-child {
+    margin-bottom: 0;
 }
 
 @keyframes role-in {
@@ -178,7 +224,6 @@ h3 {
 
 .timeline {
     padding: 25px 0;
-    border-top: 1px solid var(--line)
 }
 
 .card {
@@ -223,6 +268,66 @@ h3 {
 .btn-outline-secondary {
     --bs-btn-color: var(--ink);
     --bs-btn-border-color: var(--line)
+}
+
+.education-card {
+    border-radius: 16px;
+    transition: transform .2s ease;
+}
+
+.education-card:hover {
+    transform: translateY(-4px);
+}
+
+.education-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #7362e518;
+    color: var(--accent);
+}
+
+.education-grade {
+    padding-top: 16px;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+    gap: 24px 16px;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    transition: transform .2s ease;
+}
+
+.skill-item i {
+    font-size: 42px;
+}
+
+.skill-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.skill-item span {
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
 }
 
 .project-card {
