@@ -22,7 +22,7 @@ export const skills: SkillCategory[] = [
         category: 'Frameworks & Libraries',
         technologies: [
             { name: 'React', icon: 'react' },
-            { name: 'Angular', icon: 'angular' },
+            { name: 'Angular', icon: 'angularjs' },
             { name: 'React Native', icon: 'react' },
             { name: 'Node.js', icon: 'nodejs' },
             { name: 'Express.js', logo: 'express' },

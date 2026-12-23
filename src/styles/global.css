@@ -418,3 +418,17 @@ footer {
         transition: none !important
     }
 }
+
+[data-bs-theme="dark"] .devicon-flask-plain,
+[data-bs-theme="dark"] .devicon-apachekafka-plain {
+    color: #f1f5f9 !important;
+}
+[data-bs-theme="dark"] .skill-logo[src$="express.svg"] {
+    filter: invert(1);
+}
+[data-bs-theme="dark"] .skill-logo[src$="express.svg"],
+[data-bs-theme="dark"] .skill-logo[src$="etl.svg"],
+[data-bs-theme="dark"] .skill-logo[src$="dax.svg"],
+[data-bs-theme="dark"] .skill-logo[src$="powerquery.svg"] {
+    filter: invert(1);
+}
