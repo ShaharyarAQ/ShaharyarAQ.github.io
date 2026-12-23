@@ -19,7 +19,7 @@ export default function Hero() {
                         Software & Data Engineer
                     </div>
 
-                    <p className="lead mt-4 text-justify">
+                    <p className="lead mt-4" style={{ textAlign: 'justify' }}>
                         {profile.intro}
                     </p>
 
