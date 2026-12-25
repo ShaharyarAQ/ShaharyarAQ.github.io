@@ -35,7 +35,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
                         <img src={p.image} alt={p.title} />
                     ) : (
                         <>
-                            <Icon size={48} strokeWidth={1.2} />
+                            <Icon size={32} strokeWidth={1.5} />
                             <span>{p.category}</span>
                         </>
                     )}
