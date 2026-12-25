@@ -25,23 +25,27 @@ export default function Hero() {
 
                     <div className="d-flex flex-wrap gap-3 mt-4">
                         <Button
-                            className="hero-button"
-                            variant="primary"
+                            className="hero-social-button"
+                            variant="outline-primary"
                             target="_blank"
                             rel="noopener noreferrer"
                             href={profile.linkedin}
+                            aria-label="LinkedIn"
+                            title="LinkedIn"
                         >
-                            LinkedIn
+                            <i className="devicon-linkedin-plain" />
                         </Button>
 
                         <Button
-                            className="hero-button"
-                            variant="primary"
+                            className="hero-social-button"
+                            variant="outline-primary"
                             target="_blank"
                             rel="noopener noreferrer"
                             href={profile.github}
+                            aria-label="GitHub"
+                            title="GitHub"
                         >
-                            GitHub
+                            <i className="devicon-github-original" />
                         </Button>
                     </div>
 

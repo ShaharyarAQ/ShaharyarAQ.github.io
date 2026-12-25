@@ -1,35 +1,56 @@
 import { Card } from 'react-bootstrap';
-import { ArrowUpRight, Database, ChartNoAxesCombined, Brain, Monitor, Smartphone } from 'lucide-react';
+import {
+    Database,
+    ChartNoAxesCombined,
+    Brain,
+    Monitor,
+    Smartphone,
+    FolderCode
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { Project } from '../types/project';
+import type { Project } from '../data/projects';
+
+const categoryIcons: Record<string, LucideIcon> = {
+    'Data Engineering': Database,
+    'Data Analysis': ChartNoAxesCombined,
+    'Machine Learning': Brain,
+    'Web Applications': Monitor,
+    'Mobile Applications': Smartphone
+};
+
 export default function ProjectCard({ project: p }: { project: Project }) {
 
-    const Icon = p.category === 'Data Engineering' ?
-        Database : p.category === 'Data Analysis' ?
-            ChartNoAxesCombined : p.category === 'Machine Learning' ?
-                Brain : p.category === 'Web Applications' ?
-                    Monitor : Smartphone;
+    const Icon = categoryIcons[p.category] ?? FolderCode;
 
-    return <Card className="project-card h-100">
-        <div className="project-art">{p.image ? <img src={p.image} alt={p.title} />
-            : <><Icon size={64} strokeWidth={1.2} />
-                <span>
-                    {p.id} / {p.category}
-                </span>
-            </>
-        }
-        </div>
-        <Card.Body className="d-flex flex-column p-4">
-            <div className="eyebrow mb-2">{p.category}
-            </div>
-            <Card.Title as="h3">{p.title}
-            </Card.Title>
-            <Card.Text>{p.description}
-            </Card.Text>
-            <div className="tags mb-4">{p.technologies.map(t => <span key={t}>{t}</span>)}
-            </div>
-            <Link className="project-link mt-auto" to={`/projects/${p.id}`}>View case study <ArrowUpRight size={17} />
-            </Link>
-        </Card.Body>
-    </Card>
+    return (
+        <Link
+            to={`/projects/${p.id}`}
+            className="project-card-link"
+            aria-label={`View project: ${p.title}`}
+        >
+            <Card className="project-card h-100">
+                <div className="project-art">
+                    {p.image ? (
+                        <img src={p.image} alt={p.title} />
+                    ) : (
+                        <>
+                            <Icon size={48} strokeWidth={1.2} />
+                            <span>{p.category}</span>
+                        </>
+                    )}
+                </div>
+
+                <Card.Body className="d-flex flex-column p-3">
+                    <Card.Title as="h3">
+                        {p.title}
+                    </Card.Title>
+
+                    <Card.Text className="mb-0" style={{ textAlign: 'justify' }}>
+                        {p.description}
+                    </Card.Text>
+                </Card.Body>
+            </Card>
+        </Link>
+    );
 }
